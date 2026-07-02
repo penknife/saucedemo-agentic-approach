@@ -53,6 +53,7 @@ import { test, expect } from '../fixture/auth-fixtures';
 - `header` (a `HeaderComponent`) and `cartBadge` (a `CartBadgeComponent`) are also available as named fixtures defined in `tests/fixture/test-fixtures.ts`. You may use them directly, or access the same components via page-object properties: `inventoryPage.header`, `cartPage.header`, `checkoutPage.header`, `inventoryPage.cartBadge`, `cartPage.cartBadge`, `checkoutPage.cartBadge`.
 - If a required action or assertion is not yet implemented on a page object method, **add the method to the page object first**, then call it from the spec.
 - If no page object file exists at all for the page under test, create a new class under `pages/` following the existing PO patterns (extend `BasePage`, compose `HeaderComponent` and `CartBadgeComponent` where present), then register it in `tests/fixture/page-fixtures.ts` before writing the spec. Keep `tests/fixture/test-fixtures.ts` as a compatibility re-export file only.
+- **Every method and getter you add or edit on a page object/component must declare an explicit return type** (e.g. `async addToCart(): Promise<void>`, `get addToCartLocator(): Locator`). Never leave the return type to be inferred.
 
 ## Page File Naming Convention
 

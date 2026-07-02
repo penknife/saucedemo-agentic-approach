@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./base";
 import { HeaderComponent } from "./components/header";
 import { CartBadgeComponent } from "./components/cart-badge";
@@ -44,18 +44,16 @@ export class CartPage extends BasePage {
     await this.continueShoppingButton.click();
   }
 
-  get continueShoppingLocator() {
+  get continueShoppingLocator(): Locator {
     return this.continueShoppingButton;
   }
 
-  get checkoutLocator() {
+  get checkoutLocator(): Locator {
     return this.checkoutButton;
   }
 
   /** Returns the name, description, quantity, and price of a cart item by name. */
-  async getCartItemDetails(
-    name: string,
-  ): Promise<{
+  async getCartItemDetails(name: string): Promise<{
     name: string;
     description: string;
     quantity: string;

@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./base";
 import { HeaderComponent } from "./components/header";
 import { CartBadgeComponent } from "./components/cart-badge";
@@ -34,11 +34,11 @@ export class ProductDetailPage extends BasePage {
     await this.backButton.click();
   }
 
-  get addToCartLocator() {
+  get addToCartLocator(): Locator {
     return this.addToCartButton;
   }
 
-  get removeLocator() {
+  get removeLocator(): Locator {
     return this.removeButton;
   }
 }

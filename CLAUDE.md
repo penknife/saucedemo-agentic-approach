@@ -21,6 +21,7 @@ Uses a layered fixture architecture and a strict Page Object Model (POM).
 - Strict mode is enabled (`"strict": true`). Never use `any` or non-null assertion (`!`) without justification.
 - Use `private readonly` for all page/component locator fields.
 - Expose locators as getter properties only when tests need to assert on them directly.
+- Every method and getter must declare an explicit return type — including locator getters (`get addToCartLocator(): Locator { ... }`). Never rely on inferred return types.
 - ES2022 target, CommonJS modules, `@playwright/test` types.
 
 ## Page Object Model
