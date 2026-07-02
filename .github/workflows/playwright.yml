@@ -1,14 +1,14 @@
 name: Playwright Tests
 
 # Workflow triggers:
-# - push to main: validates the main branch after merges.
-# - pull_request to main: validates incoming changes before merge.
+# - push to main/release: validates those branches after merges.
+# - pull_request to main/release: validates incoming changes before merge.
 # - workflow_dispatch: lets maintainers trigger an ad-hoc run from the Actions tab.
 on:
   push:
-    branches: [main]
+    branches: [main, release]
   pull_request:
-    branches: [main]
+    branches: [main, release]
   workflow_dispatch:
 
 # Least-privilege token: the workflow only needs to read the repo contents.

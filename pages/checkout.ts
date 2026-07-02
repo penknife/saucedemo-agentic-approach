@@ -1,4 +1,4 @@
-import { Page } from "@playwright/test";
+import { Locator, Page } from "@playwright/test";
 import { BasePage } from "./base";
 import { HeaderComponent } from "./components/header";
 import { CartBadgeComponent } from "./components/cart-badge";
@@ -88,35 +88,35 @@ export class CheckoutPage extends BasePage {
     await this.cancelButton.click();
   }
 
-  get errorLocator() {
+  get errorLocator(): Locator {
     return this.errorMessage;
   }
 
-  get finishLocator() {
+  get finishLocator(): Locator {
     return this.finishButton;
   }
 
-  get cancelLocator() {
+  get cancelLocator(): Locator {
     return this.cancelButton;
   }
 
-  get firstNameLocator() {
+  get firstNameLocator(): Locator {
     return this.firstNameInput;
   }
 
-  get lastNameLocator() {
+  get lastNameLocator(): Locator {
     return this.lastNameInput;
   }
 
-  get postalCodeLocator() {
+  get postalCodeLocator(): Locator {
     return this.postalCodeInput;
   }
 
-  get continueLocator() {
+  get continueLocator(): Locator {
     return this.continueButton;
   }
 
-  get confirmationHeaderLocator() {
+  get confirmationHeaderLocator(): Locator {
     return this.confirmationHeader;
   }
 
@@ -124,15 +124,15 @@ export class CheckoutPage extends BasePage {
     return this.cartItems.locator(".inventory_item_name").allTextContents();
   }
 
-  get summarySubtotalLocator() {
+  get summarySubtotalLocator(): Locator {
     return this.summarySubtotal;
   }
 
-  get summaryTaxLocator() {
+  get summaryTaxLocator(): Locator {
     return this.summaryTax;
   }
 
-  get summaryTotalLocator() {
+  get summaryTotalLocator(): Locator {
     return this.summaryTotal;
   }
 
