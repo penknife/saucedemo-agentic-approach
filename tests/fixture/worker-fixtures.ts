@@ -26,9 +26,12 @@ export const testWithWorkerStorage = base.extend<{}, WorkerFixtures>({
       );
 
       // Seed a context with any previously saved session, then verify it by
-      // visiting a protected page. SauceDemo bounces unauthenticated users back
-      // to the login page (the base URL "/"), so if we don't land on the
-      // inventory page we log in once and persist fresh storage state.
+      // visiting a protected page. SauceDemo is a client-side SPA that does NOT
+      // redirect unauthenticated visits away from "/inventory.html" — the URL
+      // stays put and it silently renders the login form instead. So the URL
+      // can't tell us whether the session is valid; check for the login form
+      // itself. (Exception to the "no isVisible() forwarding" rule: this is a
+      // one-off auth probe, not a page object method.)
       const context = await browser.newContext({
         storageState: fs.existsSync(fileName) ? fileName : undefined,
         baseURL: BASE_URL,
@@ -38,7 +41,7 @@ export const testWithWorkerStorage = base.extend<{}, WorkerFixtures>({
 
       await loginPage.goto("/inventory.html");
 
-      const isLoggedIn = page.url().includes("/inventory.html");
+      const isLoggedIn = !(await loginPage.loginButtonLocator.isVisible());
       if (!isLoggedIn) {
         const password = getSauceDemoPassword();
         if (!password) {

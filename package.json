@@ -7,6 +7,7 @@
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:report": "playwright show-report",
+    "test:docker": "docker run --rm -v \"$(pwd)\":/work -w /work -e SAUCE_DEMO_PASSWORD=\"$SAUCE_DEMO_PASSWORD\" -e CI=true --ipc=host mcr.microsoft.com/playwright:v1.60.0-noble sh -c \"npm ci && npx playwright test\"",
     "codegen": "playwright codegen https://www.saucedemo.com",
     "auth": "npx ts-node tests-setup/global-setup.ts",
     "lint": "eslint .",

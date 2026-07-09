@@ -1,5 +1,5 @@
-import { Locator } from '@playwright/test';
-import { BaseComponent } from './base';
+import { Locator } from "@playwright/test";
+import { BaseComponent } from "./base";
 
 /**
  * Shopping-cart badge + link component.
@@ -16,8 +16,8 @@ export class CartBadgeComponent extends BaseComponent {
 
   constructor(root: Locator) {
     super(root);
-    this.badge = root.locator('.shopping_cart_badge');
-    this.cartLink = root.locator('.shopping_cart_link');
+    this.badge = root.locator(".shopping_cart_badge");
+    this.cartLink = root.locator(".shopping_cart_link");
   }
 
   /** Returns the numeric count shown on the badge, or 0 if the badge is not visible. */
@@ -28,8 +28,9 @@ export class CartBadgeComponent extends BaseComponent {
     return text ? parseInt(text, 10) : 0;
   }
 
-  async isBadgeVisible(): Promise<boolean> {
-    return this.badge.isVisible();
+  /** Exposed for direct assertions, e.g. `await expect(cartBadge.badgeLocator).toBeVisible()`. */
+  get badgeLocator(): Locator {
+    return this.badge;
   }
 
   async openCart(): Promise<void> {

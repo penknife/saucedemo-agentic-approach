@@ -21,37 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     # Safety net: kill the job if it ever hangs (e.g. a browser stuck waiting for input).
     timeout-minutes: 30
+    # Official Playwright image ships Node plus every browser + OS dependency
+    # pre-installed, pinned to the exact @playwright/test version in package-lock.json.
+    # This removes the separate Node setup, browser cache, and browser install steps.
+    container:
+      image: mcr.microsoft.com/playwright:v1.60.0-noble
 
     steps:
       # Pull the repository code into the runner workspace.
       - name: Checkout repository
         uses: actions/checkout@v5
 
-      # Install Node.js 22 (LTS) and enable npm dependency caching keyed on package-lock.json.
-      - name: Setup Node.js
-        uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-
       # Clean, reproducible install from the lockfile (faster and stricter than `npm install`).
       - name: Install dependencies
         run: npm ci
-
-      # Cache the Playwright browser binaries so subsequent runs skip the ~150 MB download.
-      # Keyed on the lockfile so a Playwright version bump invalidates the cache automatically.
-      - name: Cache Playwright browsers
-        id: playwright-cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-
-
-      # Install Chromium plus required OS libraries. On a cache hit only system deps are installed.
-      - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
 
       # Run the suite. SAUCE_DEMO_PASSWORD is injected from the repo secret and consumed by
       # tests/fixture/env.ts and tests-setup/global-setup.ts. CI=true is already set by Actions.

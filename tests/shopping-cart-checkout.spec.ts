@@ -119,10 +119,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
         "TC-004: Product A button label should revert to Add to cart after removal",
       ).toBe("Add to cart");
 
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-004: Cart badge should not be visible after removing the only item",
-      ).toBe(false);
+      ).toBeHidden();
     },
   );
 
@@ -145,10 +145,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
       ).toBe(1);
 
       await inventoryPage.removeItemFromCartByName(PRODUCT_B);
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-005: Cart badge should not be visible after removing all items",
-      ).toBe(false);
+      ).toBeHidden();
     },
   );
 
@@ -603,10 +603,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
       await checkoutPage.continue();
       await checkoutPage.finish();
 
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-022: Cart badge should not be visible on confirmation page after order completion",
-      ).toBe(false);
+      ).toBeHidden();
     },
   );
 
@@ -627,10 +627,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
         page,
         "TC-023: User should be navigated to inventory page after clicking Back Home",
       ).toHaveURL(/inventory\.html/);
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-023: Cart badge should not be visible after returning home from order completion",
-      ).toBe(false);
+      ).toBeHidden();
     },
   );
 
@@ -651,10 +651,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
       ).toHaveURL(/inventory\.html/);
       // OQ-003: The test case expected the cart to be cleared on cancel from overview,
       // but actual SauceDemo behaviour preserves the cart. Asserting the real behaviour.
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-024: Cart badge should still be visible after cancelling from overview page (cart is preserved)",
-      ).toBe(true);
+      ).toBeVisible();
     },
   );
 
@@ -690,10 +690,10 @@ test.describe("Feature: Shopping Cart and Checkout", () => {
         productDetailPage.addToCartLocator,
         "TC-026: Product detail page button should revert to Add to cart after removal",
       ).toBeVisible();
-      expect(
-        await cartBadge.isBadgeVisible(),
+      await expect(
+        cartBadge.badgeLocator,
         "TC-026: Cart badge should not be visible after removing item from product detail page",
-      ).toBe(false);
+      ).toBeHidden();
     },
   );
 

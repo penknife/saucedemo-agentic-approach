@@ -33,6 +33,7 @@ Uses a layered fixture architecture and a strict Page Object Model (POM).
   - ❌ `pages/LoginPage.ts`, `pages/components/CartBadgeComponent.ts`
 - Locators use `data-test` attributes where available; fall back to stable IDs or roles.
 - Never use raw `page.locator()` calls inside test files — all interactions go through page objects.
+- Never add page/component methods that just forward `isVisible()`/`isHidden()`/`isEnabled()`/`isDisabled()`/`isChecked()` as a boolean (e.g. `isBadgeVisible()`). These are one-shot snapshot checks with no auto-retry, so they're flaky against async UI updates. Instead expose the locator as a getter and let the test assert directly: `await expect(cartBadge.badgeLocator).toBeVisible()`.
 
 ## Fixtures
 
@@ -67,4 +68,10 @@ Uses a layered fixture architecture and a strict Page Object Model (POM).
 npm test                  # Run all tests (headless)
 npm run test:headed       # Run with visible browser
 npm run test:ui           # Playwright UI mode
+npm run test:docker       # Run inside the same Playwright Docker image used in CI
 ```
+
+## CI
+
+- `.github/workflows/playwright.yml` runs the suite inside the official `mcr.microsoft.com/playwright:v<version>-noble` Docker image (Node + all browsers + OS deps pre-installed), instead of separate Node setup / browser cache / browser install steps.
+- The image tag's version must match the `@playwright/test` version resolved in `package-lock.json`. When bumping the Playwright dependency, update the image tag in the workflow to match.
