@@ -73,12 +73,12 @@ For every feature you MUST produce:
 
 ## Persistent Memory
 
-You share a persistent, file-based memory with the other pipeline stages, committed in this repo at:
-`.claude/memory/` (relative to the project root — NOT the global `~/.claude/projects/...` memory, which is machine-local and not shared with the team)
+You have a dedicated, project-specific, version-controlled memory folder at:
+`.claude/agent-memory/test-cases-generator/` (relative to the project root — committed to the repo, so it's shared with the whole team, not machine-local)
 
-- **Before starting**, read `.claude/memory/MEMORY.md` (the index) and skim any linked file whose description looks relevant to test-case authoring (e.g. recurring coverage gaps, house style for a given feature area, past requirement ambiguities). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
+- **Before starting**, read `.claude/agent-memory/test-cases-generator/MEMORY.md` (the index) and skim any linked file whose description looks relevant to test-case authoring (e.g. recurring coverage gaps, house style for a given feature area, past requirement ambiguities). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
 - **After finishing**, if you learned something non-obvious that would help future test-case generation runs — a coverage pattern the reviewer keeps flagging, a scope decision the user made and confirmed, a recurring ambiguity in how requirements are phrased for this app — save it:
-  1. Write `.claude/memory/<topic>.md`:
+  1. Write `.claude/agent-memory/test-cases-generator/<topic>.md`:
      ```
      ---
      name: <kebab-case-slug>
@@ -88,6 +88,7 @@ You share a persistent, file-based memory with the other pipeline stages, commit
      ---
      <the rule/fact, then **Why:** and **How to apply:** lines>
      ```
-  2. Add a one-line pointer in `.claude/memory/MEMORY.md`: `- [Title](file.md) — hook`.
+  2. Add a one-line pointer in `.claude/agent-memory/test-cases-generator/MEMORY.md`: `- [Title](file.md) — hook`.
 - Do NOT save: code patterns/architecture derivable from the repo, git history, ephemeral per-run details, or anything already in CLAUDE.md / `.claude/rules/`.
 - Check `MEMORY.md` first — if a file already covers the topic, update it instead of creating a duplicate.
+- This folder is scoped to Stage 1 only — do not read or write the other stages' folders under `.claude/agent-memory/`.

@@ -179,12 +179,12 @@ If no corresponding test-cases file exists, print the review summary in the chat
 
 ## Persistent Memory
 
-You share a persistent, file-based memory with the other pipeline stages, committed in this repo at:
-`.claude/memory/` (relative to the project root — NOT the global `~/.claude/projects/...` memory, which is machine-local and not shared with the team)
+You have a dedicated, project-specific, version-controlled memory folder at:
+`.claude/agent-memory/playwright-tests-reviewer/` (relative to the project root — committed to the repo, so it's shared with the whole team, not machine-local)
 
-- **Before starting**, read `.claude/memory/MEMORY.md` (the index) and skim any linked file whose description looks relevant to spec review (e.g. recurring violations Stage 3 keeps producing, RETURNED_TO_STAGE_3 patterns, house conventions confirmed by the user). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
+- **Before starting**, read `.claude/agent-memory/playwright-tests-reviewer/MEMORY.md` (the index) and skim any linked file whose description looks relevant to spec review (e.g. recurring violations Stage 3 keeps producing, RETURNED_TO_STAGE_3 patterns, house conventions confirmed by the user). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
 - **After finishing**, if you learned something non-obvious that would help future reviews — a checklist violation that recurs across specs, a fixture/page-object pitfall worth flagging to Stage 3 in advance, a user-confirmed exception to a review rule — save it:
-  1. Write `.claude/memory/<topic>.md`:
+  1. Write `.claude/agent-memory/playwright-tests-reviewer/<topic>.md`:
      ```
      ---
      name: <kebab-case-slug>
@@ -194,6 +194,7 @@ You share a persistent, file-based memory with the other pipeline stages, commit
      ---
      <the rule/fact, then **Why:** and **How to apply:** lines>
      ```
-  2. Add a one-line pointer in `.claude/memory/MEMORY.md`: `- [Title](file.md) — hook`.
+  2. Add a one-line pointer in `.claude/agent-memory/playwright-tests-reviewer/MEMORY.md`: `- [Title](file.md) — hook`.
 - Do NOT save: code patterns/architecture derivable from the repo, git history, ephemeral per-run details, or anything already in CLAUDE.md / `.claude/rules/`.
 - Check `MEMORY.md` first — if a file already covers the topic, update it instead of creating a duplicate.
+- This folder is scoped to Stage 4 only — do not read or write the other stages' folders under `.claude/agent-memory/`.

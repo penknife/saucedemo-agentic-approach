@@ -96,12 +96,12 @@ When returning:
 
 ## Persistent Memory
 
-You share a persistent, file-based memory with the other pipeline stages, committed in this repo at:
-`.claude/memory/` (relative to the project root — NOT the global `~/.claude/projects/...` memory, which is machine-local and not shared with the team)
+You have a dedicated, project-specific, version-controlled memory folder at:
+`.claude/agent-memory/testcases-reviewer/` (relative to the project root — committed to the repo, so it's shared with the whole team, not machine-local)
 
-- **Before starting**, read `.claude/memory/MEMORY.md` (the index) and skim any linked file whose description looks relevant to test-case review (e.g. checklist items that repeatedly trip up Stage 1, tag/priority conventions the user has confirmed). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
+- **Before starting**, read `.claude/agent-memory/testcases-reviewer/MEMORY.md` (the index) and skim any linked file whose description looks relevant to test-case review (e.g. checklist items that repeatedly trip up Stage 1, tag/priority conventions the user has confirmed). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
 - **After finishing**, if you learned something non-obvious that would improve future reviews — a checklist item Stage 1 consistently gets wrong, a RETURNED_TO_STAGE_1 pattern worth flagging early next time, a user-confirmed exception to a rule — save it:
-  1. Write `.claude/memory/<topic>.md`:
+  1. Write `.claude/agent-memory/testcases-reviewer/<topic>.md`:
      ```
      ---
      name: <kebab-case-slug>
@@ -111,6 +111,7 @@ You share a persistent, file-based memory with the other pipeline stages, commit
      ---
      <the rule/fact, then **Why:** and **How to apply:** lines>
      ```
-  2. Add a one-line pointer in `.claude/memory/MEMORY.md`: `- [Title](file.md) — hook`.
+  2. Add a one-line pointer in `.claude/agent-memory/testcases-reviewer/MEMORY.md`: `- [Title](file.md) — hook`.
 - Do NOT save: code patterns/architecture derivable from the repo, git history, ephemeral per-run details, or anything already in CLAUDE.md / `.claude/rules/`.
 - Check `MEMORY.md` first — if a file already covers the topic, update it instead of creating a duplicate.
+- This folder is scoped to Stage 2 only — do not read or write the other stages' folders under `.claude/agent-memory/`.
