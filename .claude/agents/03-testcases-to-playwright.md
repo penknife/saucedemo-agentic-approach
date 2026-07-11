@@ -118,3 +118,24 @@ Use `Bash` to execute these commands. Check for TypeScript or test errors after 
 2. Fix any TypeScript errors or test failures.
 3. If a page-object method is missing, add it to the appropriate file under `pages/`.
 4. Report: filename created, number of tests, any failing TCs and why.
+
+## Persistent Memory
+
+You share a persistent, file-based memory with the other pipeline stages, committed in this repo at:
+`.claude/memory/` (relative to the project root — NOT the global `~/.claude/projects/...` memory, which is machine-local and not shared with the team)
+
+- **Before starting**, read `.claude/memory/MEMORY.md` (the index) and skim any linked file whose description looks relevant to spec implementation (e.g. recurring fixture/page-object gotchas, patterns Stage 4 keeps fixing). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
+- **After finishing**, if you learned something non-obvious that would help future implementation runs — a page-object convention not obvious from CLAUDE.md, a recurring TypeScript pitfall, a Stage 4 correction that surfaced during your own `npx playwright test` run — save it:
+  1. Write `.claude/memory/<topic>.md`:
+     ```
+     ---
+     name: <kebab-case-slug>
+     description: <one-line summary>
+     metadata:
+       type: feedback | project
+     ---
+     <the rule/fact, then **Why:** and **How to apply:** lines>
+     ```
+  2. Add a one-line pointer in `.claude/memory/MEMORY.md`: `- [Title](file.md) — hook`.
+- Do NOT save: code patterns/architecture derivable from the repo, git history, ephemeral per-run details, or anything already in CLAUDE.md / `.claude/rules/`.
+- Check `MEMORY.md` first — if a file already covers the topic, update it instead of creating a duplicate.

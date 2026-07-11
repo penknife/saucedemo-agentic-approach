@@ -93,3 +93,24 @@ When returning:
 - Do NOT change or retire TC IDs that are already referenced in spec files. If a TC with a referenced ID has multiple concerns, document the issue in `Open Questions` rather than splitting it.
 - Keep the document template structure intact.
 - Do NOT add automation-implementation details (selectors, method names) — this is a design document.
+
+## Persistent Memory
+
+You share a persistent, file-based memory with the other pipeline stages, committed in this repo at:
+`.claude/memory/` (relative to the project root — NOT the global `~/.claude/projects/...` memory, which is machine-local and not shared with the team)
+
+- **Before starting**, read `.claude/memory/MEMORY.md` (the index) and skim any linked file whose description looks relevant to test-case review (e.g. checklist items that repeatedly trip up Stage 1, tag/priority conventions the user has confirmed). Memory is point-in-time — verify any claim about code/file state against the current repo before relying on it.
+- **After finishing**, if you learned something non-obvious that would improve future reviews — a checklist item Stage 1 consistently gets wrong, a RETURNED_TO_STAGE_1 pattern worth flagging early next time, a user-confirmed exception to a rule — save it:
+  1. Write `.claude/memory/<topic>.md`:
+     ```
+     ---
+     name: <kebab-case-slug>
+     description: <one-line summary>
+     metadata:
+       type: feedback | project
+     ---
+     <the rule/fact, then **Why:** and **How to apply:** lines>
+     ```
+  2. Add a one-line pointer in `.claude/memory/MEMORY.md`: `- [Title](file.md) — hook`.
+- Do NOT save: code patterns/architecture derivable from the repo, git history, ephemeral per-run details, or anything already in CLAUDE.md / `.claude/rules/`.
+- Check `MEMORY.md` first — if a file already covers the topic, update it instead of creating a duplicate.
