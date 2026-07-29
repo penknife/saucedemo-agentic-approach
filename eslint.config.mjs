@@ -10,6 +10,10 @@ export default [
       'dist/**',
       'playwright-report/**',
       'test-results/**',
+      // Claude Code workflow scripts: executed by the built-in workflow runtime
+      // (top-level return/await, injected agent()/pipeline() globals), not as
+      // standard modules — the plain parser can't lint them.
+      '.claude/workflows/**',
     ],
   },
 
